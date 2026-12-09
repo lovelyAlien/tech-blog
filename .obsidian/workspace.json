@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "c20c0a2faa472d0c",
+        "id": "04ae802181be58b5",
         "type": "tabs",
         "children": [
           {
-            "id": "fc3957894b78c787",
+            "id": "9a47b2dbeb57b1a6",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "content/Tech/면접답변/kafka/파티션 수와 복제 설정/모범 답안.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "모범 답안"
+              "title": "새 탭"
             }
           }
         ]
@@ -213,8 +209,10 @@
       "meld-encrypt:Decrypt at Cursor": false
     }
   },
-  "active": "615a5c2d72e7ff76",
+  "active": "9a47b2dbeb57b1a6",
   "lastOpenFiles": [
+    "content/Spring/OAuth2 Authorization Code 흐름과 구현체.md",
+    "content/Tech/면접답변/kafka/파티션 수와 복제 설정/모범 답안.md",
     "content/Java/Java Map 순회 방법.md",
     "content/알고리즘/면접 기출/Authentication Tokens.md",
     "content/알고리즘/면접 기출/Minimize Sum of Distinct Elements of All Prefixes.md",
@@ -242,8 +240,6 @@
     "content/알고리즘/트라이(Trie).md",
     "content/알고리즘/LeetCode/739. Daily Temperatures.md",
     "content/알고리즘/LeetCode/98. Validate Binary Search Tree.md",
-    "content/알고리즘/LeetCode/56. Merge Intervals.md",
-    "content/알고리즘/LeetCode/34. Find First and Last Position of Element in Sorted Array.md",
     "content/attachments/알고리즘/coin-change-stepper.html",
     "content/attachments/알고리즘",
     "content/알고리즘/HackerRank",

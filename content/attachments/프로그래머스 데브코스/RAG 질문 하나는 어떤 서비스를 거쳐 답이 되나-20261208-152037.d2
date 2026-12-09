@@ -1,0 +1,44 @@
+direction: down
+user: "사용자 (curl)" { shape: person }
+
+conc: "concierge-service :8087 (WebFlux / Netty)" {
+  ctrl: "① ConciergeController\nPOST /concierge/ask"
+  svc: "② ConciergeService.ask()"
+  cli: "R · ProductSearchClient\n(WebClient, 논블로킹)"
+  prompt: "A · userPrompt()\n[상품 목록] + [고객 질문]"
+  gen: "G · ChatClient (시스템 프롬프트 5줄)\n.call() → boundedElastic 격리"
+  ctrl -> svc -> cli
+}
+
+prod: "product-service :8081 (MVC · 변경 없음)" {
+  pctrl: "ProductSearchController\nGET /products/search/hybrid"
+  psvc: "ProductSearchService\n.hybridSearch(keyword, size)"
+  adapter: "ProductSearchAdapter\n(ProductSearchPort 구현)"
+  pctrl -> psvc -> adapter
+}
+
+ollama: "Ollama :11434" {
+  emb: "bge-m3\n질문 → 1,024차원 벡터"
+  chat: "exaone3.5:2.4b\n답변 생성"
+}
+
+es: "Elasticsearch :9200 · products 인덱스" {
+  kw: "축 1 · 키워드 (standard)\nfunction_score: multi_match\nname^3 · description · fuzziness AUTO\nON_SALE 필터 + log1p(salesCount)"
+  knn: "축 2 · 벡터 (knn)\nembedding 필드\nk=50 · numCandidates=200 (HNSW)"
+  rrf: "rrf retriever\nΣ 1/(60+순위) · rankWindowSize=50\n→ 상위 size개 반환"
+  kw -> rrf: "순위"
+  knn -> rrf: "순위"
+}
+
+res: "⑪ 응답 JSON\n{ question, answer }" { shape: document }
+
+user -> conc.ctrl: "POST {question}"
+conc.cli -> prod.pctrl: "③ keyword=질문, size=5"
+prod.adapter -> ollama.emb: "④ embed(keyword)\n→ queryVector"
+prod.adapter -> es.kw: "⑤ search(retriever=rrf)\n키워드 + queryVector"
+prod.adapter -> es.knn
+prod.adapter -> conc.cli: "⑥ 상위 5개\nApiResponse{success,data}" { style.stroke-dash: 3 }
+conc.cli -> conc.prompt: "⑦ 후보 5개"
+conc.prompt -> conc.gen: "⑧ 프롬프트"
+conc.gen -> ollama.chat: "⑨ chat"
+conc.gen -> res: "⑩ 답변 완성 → Mono 반환"

@@ -1,0 +1,17 @@
+direction: right
+host: 내 PC {
+  ctx: "빌드 컨텍스트\n./order-service" {
+    jar: build/libs/app.jar
+    ignore: .dockerignore
+  }
+  df: "Dockerfile\ndocker/order.Dockerfile"
+  cli: Docker CLI
+  outside: "../common\n(컨텍스트 밖)"
+}
+daemon: "데몬 (원격·VM일 수 있음)\nCOPY / ADD 실행"
+image: 이미지
+host.ctx -> host.cli: "파일 읽기\n(제외 목록 적용)"
+host.df -> host.cli: "-f로 지정"
+host.cli -> daemon: "컨텍스트 + Dockerfile 전달"
+daemon -> image: 생성
+host.outside: {style.stroke-dash: 4}

@@ -5,5 +5,6 @@
   "interfaceFontFamily": "Atkinson Hyperlegible",
   "textFontFamily": "Atkinson Hyperlegible",
   "monospaceFontFamily": "JetBrains Mono NL",
-  "baseFontSize": 16
+  "baseFontSize": 16,
+  "showRibbon": true
 }
