@@ -209,8 +209,10 @@
       "meld-encrypt:Decrypt at Cursor": false
     }
   },
-  "active": "9a47b2dbeb57b1a6",
+  "active": "615a5c2d72e7ff76",
   "lastOpenFiles": [
+    "content/private/2026-12-09.md",
+    "content/private",
     "content/Spring/OAuth2 Authorization Code 흐름과 구현체.md",
     "content/Tech/면접답변/kafka/파티션 수와 복제 설정/모범 답안.md",
     "content/Java/Java Map 순회 방법.md",
@@ -239,7 +241,6 @@
     "content/알고리즘/HackerRank/Luck Balance.md",
     "content/알고리즘/트라이(Trie).md",
     "content/알고리즘/LeetCode/739. Daily Temperatures.md",
-    "content/알고리즘/LeetCode/98. Validate Binary Search Tree.md",
     "content/attachments/알고리즘/coin-change-stepper.html",
     "content/attachments/알고리즘",
     "content/알고리즘/HackerRank",
@@ -248,7 +249,6 @@
     "content/Tech/우아한형제들/딜리버리서비스팀의 카프카 활용 사례",
     "content/attachments/우아한형제들/카프카 스트림즈로 배달 상태별 건수 실시간 집계하기-20260917-163919.png",
     "content/attachments/우아한형제들",
-    "content/Tech/우아한형제들",
     "content/attachments/kafka/1. kafka-20260917-170653.png",
     "content/attachments/kafka/카프카 스트림즈로 배달 상태별 건수 실시간 집계하기-20260917-163919.png",
     "public/개인-프로젝트/채팅-시스템/설계/채팅-시스템-개발-가이드-og-image.webp",
