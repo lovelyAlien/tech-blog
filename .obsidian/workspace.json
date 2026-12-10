@@ -11,10 +11,14 @@
             "id": "9a47b2dbeb57b1a6",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "content/private/2026-12-10.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "새 탭"
+              "title": "2026-12-10"
             }
           }
         ]
@@ -209,9 +213,9 @@
       "meld-encrypt:Decrypt at Cursor": false
     }
   },
-  "active": "615a5c2d72e7ff76",
+  "active": "9a47b2dbeb57b1a6",
   "lastOpenFiles": [
-    "content/private/2026-12-09.md",
+    "content/private/2026-12-10.md",
     "content/private",
     "content/Spring/OAuth2 Authorization Code 흐름과 구현체.md",
     "content/Tech/면접답변/kafka/파티션 수와 복제 설정/모범 답안.md",
