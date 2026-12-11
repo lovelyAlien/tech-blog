@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "content/private/2026-12-10.md",
+                "file": "content/private/2026-12-11.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-12-10"
+              "title": "2026-12-11"
             }
           }
         ]
@@ -215,7 +215,7 @@
   },
   "active": "9a47b2dbeb57b1a6",
   "lastOpenFiles": [
-    "content/private/2026-12-10.md",
+    "content/private/2026-12-11.md",
     "content/private",
     "content/Spring/OAuth2 Authorization Code 흐름과 구현체.md",
     "content/Tech/면접답변/kafka/파티션 수와 복제 설정/모범 답안.md",
