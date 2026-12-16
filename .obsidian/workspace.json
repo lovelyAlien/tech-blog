@@ -215,6 +215,10 @@
   },
   "active": "9a47b2dbeb57b1a6",
   "lastOpenFiles": [
+    "첨부파일/LLM-RAG-MCP-출장규정-시퀀스.png",
+    "첨부파일/LLM-RAG-MCP-출장규정-시퀀스.svg",
+    "첨부파일/LLM-RAG-MCP-출장규정-시퀀스.d2",
+    "content/Tech/LLM, RAG, MCP는 어떻게 다르고 함께 쓰이나.md",
     "content/private/2026-12-11.md",
     "content/private/2026-12-15.md",
     "content/private",
@@ -243,8 +247,6 @@
     "content/Tech/면접답변/kafka/인프라 장애 시나리오/모범 답안.md",
     "content/알고리즘/LeetCode/46. Permutations.md",
     "content/알고리즘/LeetCode/78. Subsets.md",
-    "content/알고리즘/HackerRank/Luck Balance.md",
-    "content/알고리즘/트라이(Trie).md",
     "content/attachments/알고리즘/coin-change-stepper.html",
     "content/attachments/알고리즘",
     "content/알고리즘/HackerRank",
@@ -252,7 +254,6 @@
     "content/attachments/우아한형제들/딜리버리서비스팀의 카프카 활용 사례",
     "content/Tech/우아한형제들/딜리버리서비스팀의 카프카 활용 사례",
     "content/attachments/우아한형제들/카프카 스트림즈로 배달 상태별 건수 실시간 집계하기-20260917-163919.png",
-    "content/attachments/우아한형제들",
     "content/attachments/kafka/1. kafka-20260917-170653.png",
     "content/attachments/kafka/카프카 스트림즈로 배달 상태별 건수 실시간 집계하기-20260917-163919.png",
     "public/개인-프로젝트/채팅-시스템/설계/채팅-시스템-개발-가이드-og-image.webp",
@@ -260,7 +261,6 @@
     "public/개발-스터디/가상-면접-사례로-배우는-대규모-시스템-설계-기초/7장.-분산-시스템을-위한-유일-ID-생성기-설계-og-image.webp",
     "public/개발-스터디/가상-면접-사례로-배우는-대규모-시스템-설계-기초/6장.-키-값-저장소-설계-og-image.webp",
     "public/개발-스터디/가상-면접-사례로-배우는-대규모-시스템-설계-기초/5장-안정-해시-설계-og-image.webp",
-    "public/개발-스터디/가상-면접-사례로-배우는-대규모-시스템-설계-기초/4장-처리율-제한-장치-설계-og-image.webp",
     "무제.canvas"
   ]
 }
