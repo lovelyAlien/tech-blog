@@ -1,0 +1,56 @@
+direction: right
+
+problem: "① 문제 공간: 도메인 (비즈니스 세계, 코드 없어도 존재)" {
+  style.fill: "#FFF8E7"
+  style.stroke: "#D9A400"
+  commerce: "커머스 도메인\n(창작물 구독 플랫폼)" {
+    style.fill: "#FFE9A8"
+    order: "주문\n[핵심 Core]"
+    payment: "결제\n[지원 Supporting]"
+    settle: "정산\n[지원 Supporting]"
+    auth: "회원 인증\n[일반 Generic]"
+  }
+}
+
+solution: "② 해법 공간: 바운디드 컨텍스트 (모델과 용어의 경계)" {
+  style.fill: "#EEF5FF"
+  style.stroke: "#3A7BD5"
+
+  oc: "주문 컨텍스트" {
+    style.fill: "#D6E6FF"
+    m: "Order = 구매자의 주문서\n(상품 목록, 배송지, 주문 상태)" {shape: page}
+    mods: "③ 모듈 (패키지)" {
+      style.fill: "#FFFFFF"
+      a: "order.domain"
+      b: "order.application"
+      c: "order.infra"
+    }
+  }
+  pc: "결제 컨텍스트" {
+    style.fill: "#D6E6FF"
+    m: "Order = 결제할 금액 하나\n(orderId, 금액, 결제수단)" {shape: page}
+    mods: "③ 모듈 (패키지)" {
+      style.fill: "#FFFFFF"
+      a: "payment.domain"
+      b: "payment.pg"
+    }
+  }
+  sc: "정산 컨텍스트" {
+    style.fill: "#D6E6FF"
+    m: "Order = 정산 대상 매출 한 건\n(판매자, 수수료, 정산일)" {shape: page}
+    mods: "③ 모듈 (패키지)" {
+      style.fill: "#FFFFFF"
+      a: "settlement.batch"
+      b: "settlement.policy"
+    }
+  }
+}
+
+problem.commerce.order -> solution.oc: "매핑 (보통 1:1)" {style.stroke-dash: 3}
+problem.commerce.payment -> solution.pc {style.stroke-dash: 3}
+problem.commerce.settle -> solution.sc {style.stroke-dash: 3}
+problem.commerce.auth -> ext: "외부 솔루션 사용\n(직접 모델링 안 함)" {style.stroke-dash: 3}
+ext: "OAuth 등 외부 서비스" {shape: cloud}
+
+solution.oc -> solution.pc: "이벤트로 데이터 전달\n(orderId, 금액만)"
+solution.pc -> solution.sc: "이벤트: 결제 완료"
