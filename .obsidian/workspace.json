@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "content/private/2026-12-22/temp.md",
+                "file": "content/private/2026-12-22/무제.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "temp"
+              "title": "무제"
             }
           }
         ]
@@ -215,8 +215,9 @@
   },
   "active": "9a47b2dbeb57b1a6",
   "lastOpenFiles": [
+    "content/private/2026-12-22/트랜잭션이란?.md",
+    "content/private/2026-12-22/무제.md",
     "content/private/2026-12-15.md",
-    "content/private/2026-12-22/temp.md",
     "content/private/2026-12-22",
     "content/private/2026-12-11.md",
     "content/Tech/도메인, 바운디드 컨텍스트, 모듈은 어떻게 다른가.md",
@@ -250,7 +251,6 @@
     "content/Tech/면접답변/kafka/토픽 설계/모범 답안.md",
     "content/Tech/면접답변/kafka/장애 대응 경험/모범 답안.md",
     "content/Tech/면접답변/kafka/인프라 장애 시나리오/모범 답안.md",
-    "content/알고리즘/LeetCode/46. Permutations.md",
     "content/attachments/알고리즘/coin-change-stepper.html",
     "content/attachments/알고리즘",
     "content/알고리즘/HackerRank",
