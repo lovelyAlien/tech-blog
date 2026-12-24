@@ -1,6 +1,6 @@
 ---
 date: 2026-12-23
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 tags:
 draft: false
 ---
@@ -111,7 +111,10 @@ draft: false
 
 ```bash
 mkdir -p ~/daily-step
+mv ~/Downloads/{bot.py,manifest.json,prompt.md} ~/daily-step/
 ```
+
+zip으로 받았다면 압축을 푼 폴더에서 위 파일 3개를 `daily-step` 폴더로 옮깁니다.
 
 2. Claude Code에 구독 계정으로 로그인합니다.
 
