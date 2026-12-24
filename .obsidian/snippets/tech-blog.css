@@ -1,0 +1,77 @@
+/* 블로그(quartz.config.ts)와 같은 색·글자를 쓰는 Minimal 테마용 스니펫 */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap");
+
+body.theme-light.theme-light {
+  --accent-h: 170;
+  --accent-s: 82%;
+  --accent-l: 25%;
+  --bg1: #ffffff;
+  --bg2: #f6f8f7;
+  --bg3: rgba(11, 114, 97, 0.12);
+  --ui1: #dfe5e2;
+  --ui2: #c9d3ce;
+  --ui3: #0b7261;
+  --tx1: #33403b;
+  --tx2: #5d6b65;
+  --tx3: #5d6b65;
+  --tb-ink: #14201c;
+  --tb-surface: #f6f8f7;
+}
+
+body.theme-dark.theme-dark {
+  --accent-h: 167;
+  --accent-s: 59%;
+  --accent-l: 61%;
+  --bg1: #101413;
+  --bg2: #181e1c;
+  --bg3: rgba(95, 214, 188, 0.14);
+  --ui1: #29322f;
+  --ui2: #3a4642;
+  --ui3: #5fd6bc;
+  --tx1: #c9d3ce;
+  --tx2: #92a09a;
+  --tx3: #92a09a;
+  --tb-ink: #eef4f1;
+  --tb-surface: #181e1c;
+}
+
+body.theme-light.theme-light,
+body.theme-dark.theme-dark {
+  --h1-color: var(--tb-ink);
+  --h2-color: var(--tb-ink);
+  --h3-color: var(--tb-ink);
+  --h4-color: var(--tb-ink);
+  --h5-color: var(--tb-ink);
+  --h6-color: var(--tb-ink);
+  --inline-title-color: var(--tb-ink);
+  --bold-color: var(--tb-ink);
+  --bold-weight: 700;
+  --h1-size: 1.7em;
+  --h2-size: 1.4em;
+  --h3-size: 1.15em;
+  --inline-title-size: 1.9em;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --inline-title-weight: 700;
+  --code-background: var(--tb-surface);
+  --code-radius: 8px;
+  --nav-item-color-active: var(--text-accent);
+  --nav-item-background-active: var(--bg3);
+}
+
+.markdown-rendered,
+.cm-content {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.markdown-rendered blockquote:not(.callout) {
+  padding: 0.35em 1.3em;
+  border: 0;
+  border-radius: 10px;
+  background: var(--tb-surface);
+  color: var(--text-normal);
+  font-style: normal;
+}

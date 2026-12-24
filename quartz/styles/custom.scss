@@ -1,407 +1,330 @@
-@use "./themes/fonts";
 @use "./base.scss";
-@use "./themes";
+@use "./variables.scss" as *;
 
-/* ================================ */
-/* Heading typography variables     */
-/* ================================ */
-/* AnuPpuccin's Quartz port (_index.scss) reads --h1-size, --h2-color, etc.
-   from a companion publish.css meant for Obsidian Publish, which is never
-   loaded here. Left undefined, those var() calls are invalid and every
-   heading silently falls back to inherited body text size/weight. Defining
-   them here restores the theme's intended type scale. */
-:root {
-  --font-weight: 700;
-  --p-spacing: 1rem;
+/* 레이아웃: 왼쪽 탐색기는 화면 끝에 붙이고, 본문은 읽기 좋은 폭으로 제한 */
+@media all and ($desktop) {
+  .page {
+    max-width: none;
+  }
 
-  --h1-color: var(--tertiary);
-  --h1-font: var(--headerFont);
-  --h1-size: 1.85em;
-  --h1-line-height: 1.2;
-  --h1-letter-spacing: -0.015em;
+  .page > #quartz-body {
+    grid-template-columns: 288px minmax(0, 1000px) 272px;
+    column-gap: 0;
+  }
 
-  --h2-color: var(--tertiary);
-  --h2-font: var(--headerFont);
-  --h2-size: 1.45em;
-  --h2-line-height: 1.2;
-  --h2-letter-spacing: -0.011em;
+  /* 홈에는 오른쪽 패널이 없다 */
+  body[data-slug="index"] .page > #quartz-body {
+    grid-template-columns: 288px minmax(0, 1100px);
+    grid-template-areas:
+      "grid-sidebar-left grid-header"
+      "grid-sidebar-left grid-center"
+      "grid-sidebar-left grid-footer";
 
-  --h3-color: var(--tertiary);
-  --h3-font: var(--headerFont);
-  --h3-size: 1.2em;
-  --h3-line-height: 1.3;
-  --h3-letter-spacing: -0.008em;
+    & .sidebar.right {
+      display: none;
+    }
+  }
 
-  --h4-color: var(--tertiary);
-  --h4-font: var(--headerFont);
-  --h4-size: 1.1em;
-  --h4-line-height: 1.4;
-  --h4-letter-spacing: -0.005em;
+  .page > #quartz-body .center,
+  .page > #quartz-body footer {
+    box-sizing: border-box;
+    padding: 0 3.25rem;
+  }
 
-  --h5-color: var(--tertiary);
-  --h5-font: var(--headerFont);
-  --h5-size: 1.05em;
-  --h5-line-height: 1.4;
-  --h5-letter-spacing: -0.002em;
-
-  --h6-color: var(--tertiary);
-  --h6-font: var(--headerFont);
-  --h6-size: 1em;
-  --h6-line-height: 1.4;
-  --h6-letter-spacing: 0em;
-
-  --inline-title-color: var(--tertiary);
-  --inline-title-font: var(--headerFont);
-  --inline-title-size: var(--h1-size);
-  --inline-title-weight: var(--font-weight);
-  --inline-title-line-height: var(--h1-line-height);
-  --inline-title-margin-bottom: 0.5em;
+  .page > #quartz-body .sidebar.right {
+    padding: 4.75rem 1.5rem 2rem 0;
+  }
 }
 
-/* ================================ */
-/* Heading size consistency         */
-/* ================================ */
-/* Quartz's own base.scss styles an h1 that lands directly inside
-   <article> (.page article > h1) — this only fires on the handful of
-   notes whose body happens to start with a heading matching the title.
-   That selector ties/beats the theme's dark-mode selector in
-   specificity, so in light mode it falls back to Quartz's own size
-   (2rem) instead of the theme scale above, while dark mode picks up
-   --h1-size. Force both modes onto the theme scale so it doesn't change
-   size when toggling theme. */
-.page article > h1 {
-  font-size: var(--h1-size) !important;
+@media all and not ($mobile) {
+  .page > #quartz-body .sidebar.left {
+    padding: 1.75rem 1.25rem;
+    background: var(--highlight);
+    border-right: 1px solid var(--lightgray);
+  }
+
+  .page > #quartz-body .page-header {
+    margin-top: 2.5rem;
+  }
 }
 
-/* The REAL page title is ArticleTitle's `.article-title` (rendered
-   above <article>, not inside it — see ArticleTitle.tsx). Its own CSS
-   only sets margin (2rem 0 0 0), which ties with the theme's dark-mode
-   selector the same way: light mode keeps Quartz's 32px top / 0 bottom
-   margin, dark mode falls back to the theme's 16px/16px. That shows up
-   as the title sitting at a different height under the breadcrumb, and
-   a different gap above the date, depending on theme. Pin Quartz's own
-   margin in both modes. */
-.article-title {
-  margin: 2rem 0 0 0 !important;
+@media all and ($tablet) {
+  .page > #quartz-body {
+    padding-left: 0;
+    grid-template-columns: 288px minmax(0, 1fr);
+    column-gap: 2rem;
+  }
 }
 
-/* Sidebar widget headings (Graph, Backlinks, TOC) are small compact
-   labels by design — the same dark-mode specificity tie above lets the
-   theme's large content-heading scale and 16px margin leak in during
-   dark mode only. Pin them back to Quartz's original compact size in
-   both themes so the widgets don't gain lopsided spacing when toggling
-   theme. */
-.graph > h3,
-.backlinks > h3,
-button.toc-header h3,
-button.desktop-explorer h2 {
-  font-size: 1rem !important;
-  margin: 0 !important;
+@media all and ($mobile) {
+  .page > #quartz-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 메뉴가 본문 좌우 여백만큼 밀려 오른쪽이 잘리지 않게 한다 */
+  .explorer .explorer-content {
+    width: calc(100vw - 2rem);
+  }
+
+  /* 펼친 폴더의 visibility: visible이 숨긴 탐색기 밖으로 비치는 것을 막는다 */
+  .explorer.collapsed .folder-outer.open {
+    visibility: hidden;
+  }
 }
 
-/* Homepage "recent post" cards (.card-title, an h3) are our own
-   compact card design — same dark-only leak: theme's larger font,
-   heavier weight, accent color, and bigger margin sneak in under dark
-   mode only. Pin the card's own intended look in both modes. */
-.card-title {
-  font-size: 1rem !important;
-  font-weight: 600 !important;
-  color: var(--dark) !important;
-  margin: 0 0 0.5rem !important;
+body:not([data-slug="index"]) .center > * {
+  max-width: 45rem;
 }
 
-/* ================================ */
-/* Selectable note content          */
-/* ================================ */
-/* AnuPpuccin's Quartz port sets user-select: none on plain paragraphs
-   (body p) — it's a leftover from Obsidian's own editor styling, not
-   something a published blog wants. Force note body text back to
-   selectable so readers can copy it. */
+/* 글자 */
+::selection {
+  background: color-mix(in srgb, var(--secondary) 25%, transparent);
+}
+
+body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 article,
-article * {
-  user-select: text !important;
+.popover-inner {
+  font-size: 1.0625rem;
+
+  p,
+  li,
+  tbody {
+    line-height: 1.75;
+  }
+
+  strong {
+    color: var(--dark);
+    font-weight: 700;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+
+  > h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    margin-top: 2.75rem;
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+  }
 }
-
-/* ================================ */
-/* Site Title */
-/* ================================ */
-
-.site-title {
-  color: var(--secondary);
-  font-weight: 700;
-  font-size: 1.4rem;
-  transition: color 0.2s ease;
-}
-
-.site-title:hover {
-  color: var(--tertiary);
-}
-
-/* ================================ */
-/* Page Title */
-/* ================================ */
 
 .page-title {
-  color: var(--secondary);
-  font-weight: 700;
+  margin: 0;
+  font-size: 1.05rem;
+
+  a {
+    color: var(--dark);
+  }
 }
 
+.article-title {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 2.1rem;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
 
-/* ================================ */
-/* Header Anchor UX */
-/* ================================ */
-
-article h1 a[role="anchor"],
-article h2 a[role="anchor"],
-article h3 a[role="anchor"],
-article h4 a[role="anchor"] {
-  opacity: 0;
+.content-meta {
   color: var(--gray);
-  transition: opacity 0.2s ease;
+  font-size: 0.875rem;
 }
 
-article h1:hover a[role="anchor"],
-article h2:hover a[role="anchor"],
-article h3:hover a[role="anchor"],
-article h4:hover a[role="anchor"] {
-  opacity: 1;
-  color: var(--secondary);
+.breadcrumb-container {
+  margin-top: 0;
+  font-size: 0.875rem;
+
+  a,
+  p {
+    color: var(--gray);
+    font-weight: 400;
+  }
 }
 
-/* ================================ */
-/* Links */
-/* ================================ */
-
-article a {
-  color: var(--secondary);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-article a:hover {
-  color: var(--tertiary);
+/* 본문 링크 */
+article a.internal:not([role="anchor"], .tag-link, .transclude-src),
+article a.external {
+  padding: 0;
+  background: none;
+  font-weight: inherit;
+  line-height: inherit;
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
-/* ================================ */
-/* Interface Font (SN Pro)          */
-/* ================================ */
+/* 폴더·태그 목록 */
+li.section-li > .section {
+  grid-template-columns: 8rem 3fr 1fr;
 
-:root {
-  --interfaceFont: "SN Pro", system-ui, sans-serif;
+  .meta {
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .desc a {
+    padding: 0;
+    background: none;
+    color: var(--dark);
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
 }
 
-.site-title,
-header,
-nav,
-.sidebar,
-.toc,
-.explorer,
-.backlinks,
-.recent-notes,
-.tags-list,
-.page-header,
-.page-footer,
-.search,
-.graph,
-.breadcrumb-container,
-.meta {
-  font-family: var(--interfaceFont);
-}
-
-/* ================================ */
-/* Sidebar */
-/* ================================ */
-
-/* Explorer folder/file links (.folder-title etc.) are matched by the
-   theme's own hardcoded, non-variable literal colors (baked in at
-   capture time, e.g. rgb(118,112,96)) at higher specificity than this
-   rule — so they never adapt to theme at all, light or dark. Force our
-   theme-reactive gray back in with !important. */
-.sidebar a {
-  color: var(--gray) !important;
-  transition: color 0.2s ease;
-}
-
-.sidebar a:hover {
-  color: var(--secondary) !important;
-}
-
-/* ================================ */
-/* Sidebar hover animation */
-/* ================================ */
-
-.explorer-ul {
-  overflow-x: hidden;
-}
-
-.sidebar li:not(.overflow-end) {
-  transition: transform 0.15s ease;
-}
-
-.sidebar li:not(.overflow-end):hover {
-  transform: translateX(3px);
-}
-
-/* ================================ */
-/* Code */
-/* ================================ */
-
-:not(pre) > code {
-  background-color: var(--highlight) !important;
-  padding: 2px 6px;
-  border-radius: 4px !important;
-}
-
-/* ================================ */
-/* Code Block */
-/* ================================ */
-
+/* 코드 */
 pre {
-  border-radius: 8px;
-  border: 1px solid var(--lightgray);
-  padding: 0.6rem;
-  position: relative;
-}
-
-/* ================================ */
-/* Code Copy Button */
-/* ================================ */
-
-.copy-code-button {
-  position: absolute;
-  right: 8px;
-  top: 8px;
-  font-size: 0.8rem;
-  padding: 3px 6px;
-  border-radius: 4px;
-  background: var(--lightgray);
-  color: var(--dark);
-  cursor: pointer;
-}
-
-.copy-code-button:hover {
-  background: var(--secondary);
-  color: white;
-}
-
-/* ================================ */
-/* Code Block */
-/* ================================ */
-
-pre:has(> code) {
-  overflow-x: auto !important;
+  background: var(--highlight);
+  border-radius: 10px;
 }
 
 pre > code {
-  overflow-x: auto !important;
+  padding: 0.9rem 0.5rem;
+  line-height: 1.7;
 }
 
-/* ================================ */
-/* Table */
-/* ================================ */
-
-tr {
-  border-bottom: 1px solid var(--lightgray) !important;
-}
-
-tr:last-child {
-  border-bottom: none !important;
-}
-
-/* ================================ */
-/* Blockquote */
-/* ================================ */
-
-blockquote {
-  border-left: 4px solid var(--secondary) !important;
-  padding-left: 12px !important;
-}
-
-/* ================================ */
-/* Callout */
-/* ================================ */
-
-.callout {
-  border-left: 4px solid var(--secondary);
+:not(pre) > code {
+  padding: 0.1rem 0.35rem;
   background: var(--highlight);
-  border-radius: 6px;
+  border: 1px solid var(--lightgray);
+  border-radius: 4px;
+  font-size: 0.86em;
 }
 
-/* ================================ */
-/* Table */
-/* ================================ */
+/* 표 */
+.table-container > table {
+  width: 100%;
+  margin: 1.25rem 0;
+  padding: 0;
+  font-size: 0.95rem;
 
-table {
-  border-collapse: collapse;
-  margin: 1rem 0;
+  th {
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    border-bottom: 1.5px solid var(--dark);
+  }
+
+  td {
+    padding: 0.6rem 0.75rem 0.6rem 0;
+    line-height: 1.6;
+  }
 }
 
-table th {
-  border-bottom: 2px solid var(--secondary);
-}
-
-table tr:hover {
-  background: var(--highlight);
-}
-
-/* ================================ */
-/* Images */
-/* ================================ */
-
-article img {
-  border-radius: 10px;
+blockquote:not(.callout) {
   margin: 1.5rem 0;
+  padding: 0.35rem 1.35rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--highlight);
 }
 
-/* ================================ */
-/* Horizontal Rule */
-/* ================================ */
+/* 사이드바 */
+.search {
+  max-width: none;
 
-hr {
-  border: none;
-  border-top: 1px solid var(--lightgray);
+  & > .search-container .search-layout .highlight {
+    background: var(--textHighlight);
+  }
+
+  & > .search-button {
+    height: 2.5rem;
+    background: var(--light);
+    border-radius: 8px;
+    font-size: 0.875rem;
+  }
 }
 
-/* ================================ */
-/* TOC */
-/* ================================ */
+.explorer-content {
+  overflow-x: hidden;
 
-.toc a {
+  .explorer-ul {
+    box-sizing: border-box;
+    padding-right: 0.75rem;
+  }
+
+  ul li > a {
+    display: block;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    color: var(--darkgray);
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.45;
+    opacity: 1;
+
+    &:hover {
+      color: var(--secondary);
+    }
+
+    &.active {
+      background: color-mix(in srgb, var(--secondary) 13%, transparent);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+  }
+
+  .folder-container {
+    min-height: 2rem;
+
+    &::after {
+      content: attr(data-count);
+      margin-left: auto;
+      padding-left: 0.5rem;
+      font-family: var(--codeFont);
+      font-size: 0.75rem;
+      color: var(--gray);
+    }
+
+    div > a {
+      color: var(--dark);
+      font-size: 0.875rem;
+    }
+  }
+
+  .folder-icon {
+    color: var(--gray);
+  }
+}
+
+button.desktop-explorer h2,
+button.toc-header h3,
+.backlinks > h3,
+.graph > h3 {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+ul.toc-content.overflow > li > a,
+.backlinks > ul.overflow > li > a {
+  display: block;
+  padding: 0;
+  margin-bottom: 0.4rem;
   color: var(--gray);
-}
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  opacity: 1;
 
-.toc a:hover {
-  color: var(--secondary);
-}
-
-.toc .active {
-  color: var(--secondary);
-  font-weight: 600;
-}
-
-/* ================================ */
-/* Scroll Progress Bar */
-/* ================================ */
-
-.navigation-progress {
-  background: linear-gradient(
-    90deg,
-    var(--secondary),
-    var(--tertiary)
-  );
-}
-
-/* ================================ */
-/* Optional: Header Gradient */
-/* ================================ */
-
-.gradient-header article h1 {
-  background: linear-gradient(
-    90deg,
-    var(--secondary),
-    var(--tertiary)
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  &:hover,
+  &.in-view {
+    color: var(--secondary);
+  }
 }

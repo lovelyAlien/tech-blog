@@ -95,6 +95,10 @@ function createFileNode(currentSlug: FullSlug, node: FileTrieNode): HTMLLIElemen
   return li
 }
 
+function countNotes(node: FileTrieNode): number {
+  return node.children.reduce((sum, c) => sum + (c.isFolder ? countNotes(c) : 1), 0)
+}
+
 function createFolderNode(
   currentSlug: FullSlug,
   node: FileTrieNode,
@@ -110,6 +114,7 @@ function createFolderNode(
 
   const folderPath = node.slug
   folderContainer.dataset.folderpath = folderPath
+  folderContainer.dataset.count = String(countNotes(node))
 
   if (opts.folderClickBehavior === "link") {
     // Replace button with link for link behavior

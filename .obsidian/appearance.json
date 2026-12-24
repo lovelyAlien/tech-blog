@@ -1,10 +1,13 @@
 {
-  "cssTheme": "Things",
+  "cssTheme": "Minimal",
   "theme": "moonstone",
   "accentColor": "",
-  "interfaceFontFamily": "Atkinson Hyperlegible",
-  "textFontFamily": "Atkinson Hyperlegible",
-  "monospaceFontFamily": "JetBrains Mono NL",
+  "interfaceFontFamily": "IBM Plex Sans KR",
+  "textFontFamily": "IBM Plex Sans KR",
+  "monospaceFontFamily": "JetBrains Mono",
   "baseFontSize": 16,
-  "showRibbon": true
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "tech-blog"
+  ]
 }
