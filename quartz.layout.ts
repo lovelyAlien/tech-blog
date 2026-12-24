@@ -70,7 +70,8 @@ export const defaultContentPageLayout: PageLayout = {
       condition: notIndex,
     }),
     Component.ConditionalRender({
-      component: Component.Graph(),
+      // 휠 확대를 끄지 않으면 그래프 위에서 본문 스크롤이 멈춘다
+      component: Component.Graph({ localGraph: { zoom: false } }),
       condition: notIndex,
     }),
   ],
