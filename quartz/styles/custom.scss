@@ -171,6 +171,15 @@ article a.external {
   text-underline-offset: 4px;
 }
 
+/* 제목 링크 아이콘은 자리를 차지하지 않게 해 혼자 다음 줄로 밀리지 않는다 */
+:is(h1, h2, h3, h4, h5, h6)[id] > a[role="anchor"] {
+  position: absolute;
+
+  @media (hover: none), all and ($mobile) {
+    display: none;
+  }
+}
+
 /* 폴더·태그 목록 */
 li.section-li > .section {
   grid-template-columns: 8rem 3fr 1fr;
