@@ -1,0 +1,13 @@
+direction: down
+
+ask: "질문 작성\n(질문-소통창)"
+poll: "새 글 확인\n(5초마다, Claude 미사용)"
+check: "내가 쓴 새 질문?" {shape: diamond}
+mark: "처리했다고 기록하고 👀 표시"
+run: "Claude Code 실행\n(질문, 대화, 소식 전달)" {style: {fill: "#D6E6FF"; stroke: "#3A7BD5"}}
+reply: "스레드에 답글\n(bot.py가 등록)"
+
+ask -> poll -> check
+check -> poll: "아니요"
+check -> mark: "예"
+mark -> run -> reply

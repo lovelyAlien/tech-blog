@@ -1,0 +1,37 @@
+vars: {d2-config: {layout-engine: elk; pad: 20}}
+**.style.font-size: 22
+(** -> **)[*].style.font-size: 18
+(** <-> **)[*].style.font-size: 18
+direction: down
+
+classes: {
+  main: {style: {fill: "#D6E6FF"; stroke: "#3A7BD5"}}
+}
+
+src: "소식 출처\nAI 뉴스와 기술 블로그"
+claude: "Claude 서버\n글을 이해하고 답을 쓴다"
+
+pc: "내 컴퓨터" {
+  label.near: bottom-right
+  style.fill: "#F7F9FC"
+  task: "예약 작업\n글을 고르고\nbot.py send 실행" {class: main}
+  files: "소식 파일과 log.md" {shape: page}
+  bot: "답변 봇\n질문을 찾아\nClaude Code에 전달" {class: main}
+  task -> files: "기록"
+  files -> bot: "참고"
+}
+
+slack: "Slack" {
+  label.near: bottom-right
+  style.fill: "#FFF8E7"
+  ai: "ai-news"
+  be: "backend-news"
+  qa: "질문-소통창"
+}
+
+src -> pc.task: "새 글"
+claude <-> pc.task: "고르기·요약"
+claude <-> pc.bot: "질문·답변"
+pc.task -> slack.ai
+pc.task -> slack.be: "소식 전송"
+pc.bot <-> slack.qa: "새 글 확인·답글"
