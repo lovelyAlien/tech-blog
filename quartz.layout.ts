@@ -4,6 +4,9 @@ import * as Component from "./quartz/components"
 const isIndex = (props: any) => props.fileData.slug === "index"
 const notIndex = (props: any) => props.fileData.slug !== "index"
 
+// 폴더를 누르면 페이지 이동 없이 펼치고 접기만 한다
+const explorer = Component.Explorer({ folderClickBehavior: "collapse" })
+
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
@@ -55,7 +58,7 @@ export const defaultContentPageLayout: PageLayout = {
         { Component: Component.ReaderMode() },
       ],
     }),
-    Component.Explorer(),
+    explorer,
   ],
   right: [
     Component.ConditionalRender({
@@ -88,7 +91,7 @@ export const defaultListPageLayout: PageLayout = {
         { Component: Component.Darkmode() },
       ],
     }),
-    Component.Explorer(),
+    explorer,
   ],
   right: [],
 }

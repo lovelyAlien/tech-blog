@@ -302,9 +302,13 @@ blockquote:not(.callout) {
       color: var(--gray);
     }
 
-    div > a {
+    .folder-title {
       color: var(--dark);
       font-size: 0.875rem;
+    }
+
+    .folder-button:hover .folder-title {
+      color: var(--secondary);
     }
   }
 
@@ -319,6 +323,13 @@ button.toc-header h3,
 .graph > h3 {
   font-size: 0.8125rem;
   font-weight: 700;
+}
+
+/* 목록 자체가 스크롤되지 않을 때 휠·터치를 바깥(탐색기, 본문)으로 넘긴다 */
+.explorer-content .folder-outer > ul,
+ul.toc-content.overflow,
+.backlinks > ul.overflow {
+  overscroll-behavior: auto;
 }
 
 ul.toc-content.overflow > li > a,

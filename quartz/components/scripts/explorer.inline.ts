@@ -62,6 +62,9 @@ function toggleFolder(evt: MouseEvent) {
   // Collapse folder container
   const isCollapsed = !childFolderContainer.classList.contains("open")
   setFolderState(childFolderContainer, isCollapsed)
+  folderContainer
+    .querySelector(".folder-button")
+    ?.setAttribute("aria-expanded", String(!isCollapsed))
 
   const currentFolderState = currentExplorerState.find(
     (item) => item.path === folderContainer.dataset.folderpath,
@@ -144,6 +147,9 @@ function createFolderNode(
   if (!isCollapsed || folderIsPrefixOfCurrentSlug) {
     folderOuter.classList.add("open")
   }
+  titleContainer
+    .querySelector(".folder-button")
+    ?.setAttribute("aria-expanded", String(folderOuter.classList.contains("open")))
 
   for (const child of node.children) {
     const childNode = child.isFolder
@@ -229,7 +235,10 @@ async function setupExplorer(currentSlug: FullSlug) {
       // try to scroll to the active element if it exists
       const activeElement = explorerUl.querySelector(".active")
       if (activeElement) {
-        activeElement.scrollIntoView({ behavior: "smooth" })
+        // scrollIntoView는 본문까지 함께 스크롤하므로 탐색기만 움직인다
+        const offset =
+          activeElement.getBoundingClientRect().top - explorerUl.getBoundingClientRect().top
+        explorerUl.scrollTop += offset - explorerUl.clientHeight / 2
       }
     }
 
