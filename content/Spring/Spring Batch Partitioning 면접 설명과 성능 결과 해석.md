@@ -10,7 +10,7 @@ Partitioning의 구조와 흐름은 [[Spring Batch Partitioning 구조와 처리
 
 ## 면접용 한 줄 정의
 
-> **"Partitioning은 데이터를 겹치지 않는 범위(파티션)로 나누고, 파티션마다 독립된 Worker Step을 실행해 병렬로 처리하는 Spring Batch의 확장 방식입니다."**
+> "Partitioning은 데이터를 겹치지 않는 범위(파티션)로 나누고, 파티션마다 독립된 Worker Step을 실행해 병렬로 처리하는 Spring Batch의 확장 방식입니다."
 
 꼬리 질문이 나오면 이렇게 덧붙인다.
 
