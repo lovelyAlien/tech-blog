@@ -30,7 +30,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "content/private/2026-12-26/팀 프로젝트 멘토링.md",
+                "file": "content/private/2026-12-29/DDD.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -38,7 +38,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "팀 프로젝트 멘토링"
+              "title": "DDD"
             }
           }
         ],
@@ -236,10 +236,13 @@
   },
   "active": "a55b560f5ca1e0bc",
   "lastOpenFiles": [
+    "content/private/2026-12-26/팀 프로젝트 멘토링.md",
+    "content/private/2026-12-29/DDD.md",
+    "content/private/2026-12-29",
+    "content/private/무제.md",
     "content/private/2026-12-23/AI 산출물 믿어도 되게 만드는 법.md",
     "content/private/2026-12-26",
     "content/private/2026-12-22/트랜잭션이란?.md",
-    "content/private/2026-12-26/팀 프로젝트 멘토링.md",
     "content/private/2026-12-22/Spring Batch.md",
     "content/Tech/면접답변/kafka/인프라 장애 시나리오/모범 답안.md",
     "content/private/2026-12-15.md",
@@ -254,7 +257,6 @@
     "content/attachments/Tech/claude-slack-study-bot/claude-slack-study-bot.zip",
     "content/attachments/Tech/claude-slack-study-bot/claude-slack-study-bot-guide.pdf",
     "content/attachments/Tech/claude-slack-study-bot/bot.py",
-    "content/attachments/Tech/claude-slack-study-bot",
     "content/attachments/Tech/Claude와 Slack으로 학습 알림·질문 봇 만들기-02-전체 구조.svg",
     "content/attachments/Tech/Claude와 Slack으로 학습 알림·질문 봇 만들기-01-완성 화면.svg",
     "content/attachments/Tech/Claude와 Slack으로 학습 알림·질문 봇 만들기-03-질문 처리 흐름.svg",
@@ -276,7 +278,6 @@
     "content/알고리즘/HackerRank/ASCII Encoded Strings.md",
     "content/알고리즘/HackerRank/Two Strings.md",
     "content/알고리즘/HackerRank/Strings - Making Anagrams.md",
-    "content/알고리즘/HackerRank/Hash Tables - Ransom Note.md",
     "content/attachments/우아한형제들/딜리버리서비스팀의 카프카 활용 사례/카프카 스트림즈로 배달 상태별 건수 실시간 집계하기-20260917-163919.png",
     "content/attachments/우아한형제들/카프카 스트림즈로 배달 상태별 건수 실시간 집계하기-20260917-163919.png",
     "content/attachments/kafka/1. kafka-20260917-170653.png",
