@@ -12,9 +12,7 @@ draft: false
 return transaction.execute(status -> place(memberId, lines));
 ```
 
-이 질문을 따라가며 배운 것과, 결국 별도 클래스로 바꾸기로 한 이유를 정리한다. 자기 호출 문제만 짧게 보려면 [[트랜잭션 self-invocation 프록시 우회]]를 보면 된다.
-
-> 코드 변경은 아직 작업 중이다. "바꿀 코드"는 병합된 뒤 실제 코드로 교체한다.
+이 질문을 따라가며 배운 것과, 결국 별도 클래스로 바꾼 이유를 정리한다. 자기 호출 문제만 짧게 보려면 [[트랜잭션 self-invocation 프록시 우회]]를 보면 된다.
 
 ## 한 줄 요약
 
@@ -101,7 +99,7 @@ DB 커넥션(연결)은 수가 정해져 있고, 요청들이 커넥션 풀이�
 | [Vlad Mihalcea](https://vladmihalcea.com/spring-transaction-connection-management/) (Hibernate 전문가) | 트랜잭션 안에서 외부 서비스를 부르면 그동안 커넥션을 계속 쥔다고 설명함 | 별도 클래스 + `@Transactional` |
 | [Spring 공식 문서](https://docs.spring.io/spring-framework/reference/data-access/transaction/tx-decl-vs-prog.html) | 트랜잭션 작업이 적으면 `TransactionTemplate` 같은 직접 관리가, 많으면 `@Transactional` 같은 선언적 관리가 알맞다고 함 | 둘 다 |
 
-카카오페이는 외부 추천 호출을 `BenefitInfoNoTransactionalService`에, DB 조회를 `BenefitInfoTransactionalService`에 두었다. 우리도 외부 호출은 이미 다른 클래스(`UnitReader`)에 있으니, DB 작업만 옮기면 비슷한 구조가 된다.
+카카오페이는 외부 추천 호출을 `BenefitInfoNoTransactionalService`에, DB 조회를 `BenefitInfoTransactionalService`에 두었다. 우리도 외부 호출은 이미 다른 클래스(`UnitReader`)에 있었으니, DB 작업만 옮기자 비슷한 구조가 됐다.
 
 찾은 글 중에서는 별도 클래스가 더 자주 보였다. 다만 통계가 아니라 몇 편을 읽고 받은 인상이고, 이커머스 기업이 `TransactionTemplate`으로 주문을 처리했다고 밝힌 글은 찾지 못했다.
 
@@ -117,18 +115,20 @@ DB 커넥션(연결)은 수가 정해져 있고, 요청들이 커넥션 풀이�
 
 ## 별도 클래스를 고른 이유
 
-처음 방식을 유지할 이유도 있었다. 주문 쪽에서 이렇게 나눌 곳은 아직 `create()` 하나뿐이고, 바꿔도 동작은 같다. 그래도 바꾸기로 한 이유는 네 가지다.
+처음 방식을 유지할 이유도 있었다. 주문 쪽에서 이렇게 나눌 곳은 아직 `create()` 하나뿐이고, 바꿔도 동작은 같다. 그래도 바꾼 이유는 네 가지다.
 
 1. **익숙하다.** `@Transactional`은 이미 쓰던 방식이다.
 2. **업무 코드만 남는다.** 트랜잭션을 여닫는 코드가 어노테이션 한 줄로 바뀐다.
 3. **역할이 나뉜다.** `OrderService`는 회차를 확인하고, 새 클래스는 주문을 DB에 넣는다.
 4. **앞으로 트랜잭션 작업이 늘 수 있다.** 작업이 많아지면 선언적 관리가 알맞다는 Spring 문서의 기준과도 맞는다.
 
-### 바꿀 코드
+### 바꾼 코드
 
-`OrderPlacer`라는 이름은 아직 예시다.
+`place()`를 새 클래스 `OrderPlacer`로 옮겼다. 메서드의 내용은 거의 그대로다.
 
 ```java
+// 주문 생성에서 트랜잭션으로 묶는 부분. OrderService.create()가 회차를 조회하고 판매 여부를 확인한 뒤에 부른다.
+// OrderService에 합치지 않는다. 같은 클래스 안에서 부르면 @Transactional이 적용되지 않는데, 오류도 나지 않는다.
 @Component
 @RequiredArgsConstructor
 class OrderPlacer {
@@ -136,25 +136,45 @@ class OrderPlacer {
     private final OrderRepository orders;
     private final PaymentFacade payments;
 
-    // OrderService로 합치지 않는다. 자기 호출이 되면 오류 없이 트랜잭션만 빠진다.
+    // 기존 주문의 취소와 새 주문의 저장은 한 트랜잭션에서 한다.
+    // 나누면 새 주문이 거절됐을 때 기존 주문만 취소돼, 독자가 결제하려던 주문을 잃는다.
     @Transactional
     public OrderResult place(Long memberId, List<OrderLine> lines) {
-        // 기존 place()의 내용 그대로
+        List<Long> unitIds = lines.stream().map(OrderLine::unitId).toList();
+        List<Order> pendingOrders = orders.findPendingOrders(memberId, unitIds);
+        for (Order pending : pendingOrders) {
+            if (pending.hasSameUnitsAndPrices(lines))
+                return new OrderResult(pending, false);
+        }
+        pendingOrders.forEach(this::failPendingOrder);
+
+        Order order = Order.create(memberId, lines);
+        orders.save(order);
+        // 저장한 뒤에 확인한다. 먼저 확인하면 그 사이에 확정된 결제를 놓친다.
+        if (orders.existsRented(memberId, unitIds, Instant.now()))
+            throw new BusinessException(OrderErrorCode.UNIT_ALREADY_RENTED);
+        payments.prepare(order.getId(), memberId, order.getTotalAmount());
+        return new OrderResult(order, true);
     }
+
+    // failPendingOrder(): 겹치는 결제 대기 주문을 실패로 끝낸다 (생략)
 }
 ```
 
+`OrderService`에서는 `TransactionTemplate`이 사라지고, `create()`는 `OrderPlacer`를 부르기만 한다.
+
 ```java
-// OrderService
+// 회차 조회는 외부 호출이라 트랜잭션 밖에서 한다. 그래서 여기에는 @Transactional을 붙이지 않고, 저장은 OrderPlacer가 한다.
 public OrderResult create(Long memberId, List<Long> unitIds) {
-    // 회차 조회와 판매 확인은 그대로, 트랜잭션 밖에서 한다
+    List<UnitSnapshot> found = unitReader.findAll(unitIds);
+    // 판매 여부를 확인하고 주문할 목록(lines)을 만든다 (생략)
     return orderPlacer.place(memberId, lines);
 }
 ```
 
 ### 감수하는 점
 
-- **다시 합칠 위험:** 누군가 "한 곳에서만 쓰네" 하고 `OrderService`로 합치면 트랜잭션이 조용히 사라진다. 그래서 나눈 이유를 주석으로 남긴다.
+- **다시 합칠 위험:** 누군가 "한 곳에서만 쓰네" 하고 `OrderService`로 합치면 트랜잭션이 조용히 사라진다. 그래서 나눈 이유를 주석으로 남겼다.
 - **넓어진 접근 범위:** `private`이던 `place()`를 같은 패키지의 다른 클래스도 부를 수 있다. 판매 확인을 건너뛰고 부르지 않도록 주의해야 한다.
 
 ## 면접 대비
