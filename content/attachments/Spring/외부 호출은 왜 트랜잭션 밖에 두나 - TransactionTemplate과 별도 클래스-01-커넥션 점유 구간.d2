@@ -1,0 +1,42 @@
+vars: {d2-config: {layout-engine: elk; pad: 20}}
+(** -> **)[*].style.font-size: 18
+grid-columns: 1
+grid-gap: 30
+
+classes: {
+  wait: {style: {font-size: 22; fill: "#EEF1F4"; stroke: "#7C8B99"}}
+  db: {style: {font-size: 22; fill: "#E3F4E9"; stroke: "#3F9A62"}}
+  hold: {style: {font-size: 22; fill: "#FDE6E4"; stroke: "#CF5A54"; stroke-dash: 5; stroke-width: 3}}
+  group: {style: {font-size: 22; fill: "#FFFFFF"; stroke: "#B8C2CC"}}
+}
+
+legend: "범례" {
+  class: group
+  grid-columns: 3
+  a: "외부 응답을 기다림" {class: wait}
+  b: "DB 작업" {class: db}
+  c: "점선: DB 커넥션을\n쥐고 있는 구간" {class: hold}
+}
+
+all: "① create()에 @Transactional을 붙이면" {
+  class: group
+  direction: right
+  hold: "커넥션을 쥔 구간" {
+    class: hold
+    ask: "content-service에\n회차 정보를 묻고 기다린다" {class: wait}
+    place: "place()\n주문을 저장한다" {class: db}
+    ask -> place: "그다음"
+  }
+}
+
+only: "② place()만 트랜잭션으로 묶으면" {
+  class: group
+  direction: right
+  ask: "content-service에\n회차 정보를 묻고 기다린다\n(커넥션을 빌리지 않음)" {class: wait}
+  hold: "커넥션을 쥔 구간" {
+    class: hold
+    place: "place()\n주문을 저장한다" {class: db}
+  }
+  ask -> hold.place: "그다음"
+}
+

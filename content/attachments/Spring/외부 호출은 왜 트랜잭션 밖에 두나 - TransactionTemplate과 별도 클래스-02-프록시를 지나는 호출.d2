@@ -1,0 +1,54 @@
+vars: {d2-config: {layout-engine: elk; pad: 20}}
+(** -> **)[*].style.font-size: 18
+grid-columns: 1
+grid-gap: 30
+
+classes: {
+  obj: {style: {font-size: 22; fill: "#FFFFFF"; stroke: "#7C8B99"}}
+  proxy: {shape: hexagon; style: {font-size: 22; fill: "#FFF3CF"; stroke: "#D9A521"}}
+  tx: {style: {font-size: 22; fill: "#E8F1FC"; stroke: "#3D6FB4"; stroke-dash: 5; stroke-width: 3}}
+  group: {style: {font-size: 22; fill: "#F7F9FC"; stroke: "#B8C2CC"}}
+}
+
+legend: "범례 (화살표는 메서드 호출)" {
+  class: group
+  grid-columns: 3
+  a: "진짜 객체" {class: obj}
+  b: "프록시(대리 객체)" {class: proxy}
+  c: "점선: 트랜잭션이\n열린 구간" {class: tx}
+}
+
+cases: "" {
+  style: {fill: transparent; stroke: transparent}
+  grid-columns: 2
+  grid-gap: 30
+  same: "① 같은 클래스: 트랜잭션이 열리지 않는다" {
+    class: group
+    direction: down
+    ctrl: "컨트롤러" {class: obj}
+    proxy: "OrderService\n프록시" {class: proxy}
+    real: "진짜 OrderService" {
+      label.near: bottom-center
+      class: obj
+      create: "create()" {class: obj}
+      place: "place()\n@Transactional\n(트랜잭션 없이 실행됨)" {class: obj}
+      create -> place: "this.place()\n프록시를 안 지남"
+    }
+    ctrl -> proxy: "create()"
+    proxy -> real.create: "그대로 넘김"
+  }
+
+  split: "② 다른 클래스: 트랜잭션이 열린다" {
+    class: group
+    direction: down
+    create: "진짜 OrderService\ncreate()" {class: obj}
+    proxy: "OrderPlacer\n프록시" {class: proxy}
+    tx: "트랜잭션" {
+      label.near: bottom-center
+      class: tx
+      place: "진짜 OrderPlacer\nplace()" {class: obj}
+    }
+    create -> proxy: "place()"
+    proxy -> tx.place: "트랜잭션을\n열고 넘김"
+  }
+}
