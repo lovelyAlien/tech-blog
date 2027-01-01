@@ -34,6 +34,11 @@ jobs:
         env:
           STATICRYPT_PASSWORD: ${{ secrets.NOTE_PASSWORD }}
         run: |
+          # staticrypt fails on a missing path; the folder is absent when it has no public notes.
+          if [ ! -e "public/Tech/면접답변" ]; then
+            echo "No interview answer notes to protect."
+            exit 0
+          fi
           if [ -z "$STATICRYPT_PASSWORD" ]; then
             echo "::error::NOTE_PASSWORD secret is not set — refusing to publish interview answer notes unprotected."
             exit 1
